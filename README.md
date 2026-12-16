@@ -1,22 +1,14 @@
-<div align="center">
-
 # Intake Agent
 
-**An agent that triages law-firm enquiries and sends every doubtful case to a person**
+Turn a law-firm enquiry into a triage record for a human reviewer.  The agent extracts parties, urgency signals, and supporting quotes.  The application checks conflicts against a fictional register and applies the firm's routing rules.  The CLI prints a holding reply for review.
 
-30 synthetic enquiries · agent arm measured on the live API · baseline runs offline · MIT licence
+[Try the offline example](#running-it) · [Compare the two arms](#results) · [See the routing rules](#rules-enforced-in-code)
+
+The rules baseline and the live agent each matched all four scored fields on **30 of 30 synthetic enquiries**.  The baseline was written with those cases in view.  The tie establishes an end-to-end test and leaves the comparative question open.  Each [agent record](results/claude/records.jsonl) includes the model turns and tool calls.
 
 [![CI](https://github.com/Danielkgr/intake-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Danielkgr/intake-agent/actions/workflows/ci.yml)
 
-</div>
-
----
-
-## What it does
-
-The agent reads a new enquiry, from a web form or an email, and produces a triage record for the firm's intake team.
-
-A mistake at intake lands on the firm: a missed conflict, a lost limitation date, or a reply that strays into advice.  So the model, called through the Anthropic SDK, only reads the enquiry and drafts the record.  Code that no enquiry and no model output can change runs the conflict check, the routing rules, and an advice check on the reply.  The [evaluation](#results) reports how often the triage is right, and the [deployment notes](#what-a-firm-must-decide-before-deploying-this) list what a firm must decide before it relies on the agent.
+## Triage record
 
 | Field | What it holds |
 |---|---|
